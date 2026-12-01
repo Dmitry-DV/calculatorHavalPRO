@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6fd">
+  <title>Сделка PRO</title>
+  <link rel="icon" type="image/png" href="./assets/favicon-pro.png">
+  <link rel="apple-touch-icon" href="./assets/favicon-pro.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header" aria-label="Главная панель калькулятора">
+      <div class="app-brand">
+        <div class="app-brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><path d="m12 27 5.5-13.2A7 7 0 0 1 24 9.5h16a7 7 0 0 1 6.5 4.3L52 27" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 27h44a4 4 0 0 1 4 4v18H6V31a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M6 22H3m58 0h-3" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="37.5" r="4" fill="white"/><circle cx="47" cy="37.5" r="4" fill="white"/><path d="M9 48v7h10v-7m26 0v7h10v-7" fill="currentColor"/></svg>
+        </div>
+        <div class="app-brand__copy">
+          <h1 class="app-brand__title">Калькулятор сделки</h1>
+          <p class="app-brand__subtitle">Кредит, маржа и допы — в одном окне</p>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Основные действия с клиентами">
+        <button class="action-button action-button--secondary" type="button" id="history-button" aria-expanded="false" aria-controls="history-panel" title="История расчетов">
+          <svg class="action-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 6.2M3 4v7h7M12 7v5l3.5 2"/></svg>
+          <span>История</span>
+        </button>
+        <button class="action-button action-button--secondary" type="button" id="new-client-button" title="Создать нового клиента">
+          <svg class="action-button__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.5 21v-2a6.5 6.5 0 0 1 13 0v2M19 8v8m-4-4h8"/></svg>
+          <span>Новый клиент</span>
+        </button>
+      </nav>
+    </header>
+    <main class="workspace" id="main-content" aria-label="Рабочая область калькулятора">
+      <section class="calculator-column" aria-label="Основной калькулятор">
+        <section class="variant-panel" id="variant-panel" aria-label="Варианты расчёта" hidden>
+          <div class="variant-panel__top"><strong>Варианты клиента</strong><span id="variant-status">Не сохранено в историю</span><button type="button" class="variant-compare-button" id="compare-variants-button" hidden>Сравнить варианты</button></div>
+          <div class="variant-tabs" id="variant-tabs" role="tablist" aria-label="Выбор варианта расчёта"></div>
+        </section>
+        <section class="panel vehicle-panel" aria-labelledby="vehicle-heading">
+          <div class="panel-heading vehicle-panel__heading">
+            <span class="panel-heading__icon vehicle-panel__main-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m3.5 10 1.8-4.2A2.5 2.5 0 0 1 7.6 4h8.8a2.5 2.5 0 0 1 2.3 1.8l1.8 4.2M3.5 10h17a1.5 1.5 0 0 1 1.5 1.5V18H2v-6.5A1.5 1.5 0 0 1 3.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2m6 0v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2" fill="currentColor"/><circle cx="6.5" cy="14" r="1.3" fill="currentColor"/><circle cx="17.5" cy="14" r="1.3" fill="currentColor"/></svg>
+            </span>
+            <div><h2 id="vehicle-heading">Автомобиль и клиент</h2><p class="panel-heading__subtitle">Основные данные для расчёта сделки</p></div>
+          </div>
+
+          <form class="deal-form" autocomplete="off">
+            <div class="vehicle-panel__main">
+              <section class="vehicle-panel__client" aria-labelledby="vehicle-client-title">
+                <h3 class="vehicle-panel__section-title" id="vehicle-client-title">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21v-2.5a7.5 7.5 0 0 1 15 0V21"/></svg>
+                  Данные клиента
+                </h3>
+                <div class="vehicle-panel__client-fields">
+                  <label class="field" for="client-name"><span class="field__label">Имя клиента</span><input class="field__control" id="client-name" name="clientName" type="text" placeholder="Иванов Иван Иванович" autocomplete="name"></label>
+                  <div class="phone-search-field"><label class="field" for="client-phone"><span class="field__label">Телефон</span><input class="field__control" id="client-phone" name="clientPhone" type="tel" inputmode="tel" placeholder="+7 (999) 999-99-99" autocomplete="tel" aria-describedby="client-phone-error"><span class="field__error" id="client-phone-error" aria-live="polite"></span></label><div id="phone-match" class="phone-match" hidden></div></div>
+                </div>
+              </section>
+
+              <section class="vehicle-panel__car" aria-labelledby="vehicle-car-title">
+                <h3 class="vehicle-panel__section-title" id="vehicle-car-title">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 1.8-4.2A2.5 2.5 0 0 1 7.6 4h8.8a2.5 2.5 0 0 1 2.3 1.8l1.8 4.2M3.5 10h17a1.5 1.5 0 0 1 1.5 1.5V18H2v-6.5A1.5 1.5 0 0 1 3.5 10Z"/><path d="M5 18v2m3-2v2m8-2v2m3-2v2"/></svg>
+                  Автомобиль
+                </h3>
+                <div class="vehicle-panel__car-fields">
+                  <label class="field" for="vehicle-trim"><span class="field__label">Какой автомобиль выбирает клиент?</span><span class="select-wrap"><select class="field__control" id="vehicle-trim" name="vehicleTrim"><option value="" selected>Выберите модель и комплектацию</option></select></span></label>
+                  <label class="field" for="vehicle-color"><span class="field__label">Цвет автомобиля</span><span class="select-wrap"><select class="field__control" id="vehicle-color" name="vehicleColor" disabled><option value="" selected>Сначала выберите автомобиль</option></select></span></label>
+                  <label class="field" for="vehicle-rrp"><span class="field__label">Стоимость авто (РРЦ)</span><span class="input-suffix"><input class="field__control" id="vehicle-rrp" name="vehicleRrp" type="text" placeholder="0" inputmode="numeric" autocomplete="off"><span>₽</span></span></label>
+                  <label class="field" for="vehicle-cost"><span class="field__label">Закупочная стоимость</span><span class="input-suffix"><input class="field__control" id="vehicle-cost" name="vehicleCost" type="text" placeholder="0" inputmode="numeric" autocomplete="off"><span>₽</span></span></label>
+                </div>
+              </section>
+            </div>
+            <fieldset class="deal-type">
+              <legend class="visually-hidden">Параметр сделки</legend>
+              <div class="deal-type__layout">
+                <div class="vehicle-panel__deal-title" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="m3 10 4-4 4 3 3-2 7 5-4 5-3-2-3 3-8-6zM7 6l3-2 4 3"/><path d="m7 13 4 4m-1-7 5 4"/></svg>
+                  <span>Параметр сделки</span>
+                </div>
+                <div class="deal-type__choices">
+                  <label class="deal-choice"><input type="radio" name="dealType" value="cash" checked><span>Наличные</span></label>
+                  <label class="deal-choice"><input type="radio" name="dealType" value="cash-trade"><span>Наличные + Trade-in</span></label>
+                  <label class="deal-choice"><input type="radio" name="dealType" value="credit"><span>Только кредит</span></label>
+                  <label class="deal-choice"><input type="radio" name="dealType" value="credit-trade"><span>Trade-in + кредит</span></label>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+
+        <!-- Автомобиль клиента: отдельная независимая секция. -->
+        <section class="panel tradein-panel" aria-labelledby="tradein-heading" hidden>
+          <div class="panel-heading tradein-panel__heading">
+            <span class="panel-heading__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 1.8-4.2A2.5 2.5 0 0 1 7.6 4h8.8a2.5 2.5 0 0 1 2.3 1.8l1.8 4.2M3.5 10h17a1.5 1.5 0 0 1 1.5 1.5V18H2v-6.5A1.5 1.5 0 0 1 3.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2m6 0v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2" fill="currentColor"/><circle cx="6.5" cy="14" r="1.3" fill="currentColor"/><circle cx="17.5" cy="14" r="1.3" fill="currentColor"/></svg>
+            </span>
+            <h2 id="tradein-heading">Автомобиль клиента</h2>
+          </div>
+          <div class="tradein-panel__body">
+            <div class="tradein-panel__fields">
+              <label class="field" for="client-vehicle">
+                <span class="field__label">Автомобиль (марка и модель)</span>
+                <input class="field__control" id="client-vehicle" name="clientVehicle" type="text" placeholder="Например, Kia Sportage" autocomplete="off">
+              </label>
+              <label class="field" for="client-vehicle-price">
+                <span class="field__label">Оценка автомобиля</span>
+                <span class="input-suffix"><input class="field__control" id="client-vehicle-price" name="clientVehiclePrice" type="text" placeholder="0" inputmode="numeric" autocomplete="off"><span>₽</span></span>
+              </label>
+            </div>
+            <img class="tradein-panel__art" src="./assets/used-car.png" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </section>
+
+        <!-- Скидки и дополнительное оборудование: расчёты подключены в js/script.js. -->
+        <section class="offers-section" aria-labelledby="offers-heading">
+          <div class="panel offers-top">
+          <header class="offers-section__header">
+            <div class="panel-heading">
+              <span class="panel-heading__icon offers-section__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="7" cy="7" r="2.4" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2.4" stroke="currentColor" stroke-width="2"/><path d="M18.5 4.5 5.5 19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <h2 id="offers-heading">Скидки и дополнительное оборудование</h2>
+            </div>
+          </header>
+
+          <p class="deal-validation-message" id="deal-validation-message" role="alert" hidden></p>
+          <div class="offers-controls" aria-label="Управление скидками">
+            <div class="offers-margin">
+              <span class="offers-controls__label">Доступная маржа</span>
+              <strong id="available-margin">0 ₽</strong>
+            </div>
+            <label class="field offers-discount" for="client-discount">
+              <span class="field__label">Скидка клиенту</span>
+              <span class="input-suffix"><input class="field__control" id="client-discount" type="text" value="" inputmode="numeric" autocomplete="off" inputmode="numeric"><span>₽</span></span>
+            </label>
+            <label class="loyal-switch">
+              <span>Лояльный трейд-ин</span>
+              <input type="checkbox" name="loyalTradeIn" role="switch" disabled>
+              <span class="loyal-switch__track" aria-hidden="true"></span>
+            </label>
+          </div>
+          </div>
+
+          <div class="offers-columns">
+            <section class="panel equipment-card" aria-labelledby="equipment-heading">
+              <div class="panel-heading equipment-card__heading">
+                <span class="panel-heading__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h3 id="equipment-heading">Дополнительное оборудование</h3>
+              </div>
+              <div class="equipment-list">
+                <div class="equipment-row equipment-row--package">
+                  <label class="equipment-row__name" for="equip-package"><input id="equip-package" type="checkbox"><span>Сетка в бампер, антикор, коврики, тонировка</span></label>
+                  <input class="equipment-row__cost" type="text" aria-label="Закупка комплекта допоборудования, ₽" value="13000" inputmode="numeric">
+                </div>
+                <div class="equipment-row">
+                  <label class="equipment-row__name" for="equip-protection"><input id="equip-protection" type="checkbox"><span>Защита картера и брызговики</span></label>
+                  <input class="equipment-row__cost" type="text" aria-label="Закупка защиты картера и брызговиков, ₽" value="9000" inputmode="numeric">
+                </div>
+                <div class="equipment-row">
+                  <label class="equipment-row__name" for="equip-tires"><input id="equip-tires" type="checkbox"><span>Шины зимние</span></label>
+                  <input class="equipment-row__cost" type="text" aria-label="Закупка зимних шин, ₽" value="50000" inputmode="numeric">
+                </div>
+                <div class="equipment-row">
+                  <label class="equipment-row__name" for="equip-alarm"><input id="equip-alarm" type="checkbox"><span>Сигнализация</span></label>
+                  <input class="equipment-row__cost" type="text" aria-label="Закупка сигнализации, ₽" value="24000" inputmode="numeric">
+                </div>
+                <div class="equipment-row equipment-row--custom">
+                  <label class="equipment-row__custom-switch" for="equip-custom"><input id="equip-custom" type="checkbox"><span class="visually-hidden">Выбрать дополнительную опцию</span></label>
+                  <input class="equipment-row__custom-name" type="text" aria-label="Название дополнительной опции" placeholder="Дополнительная опция">
+                  <input class="equipment-row__cost" type="text" aria-label="Закупка дополнительной опции, ₽" placeholder="₽" inputmode="numeric">
+                </div>
+              </div>
+            </section>
+
+            <section class="panel offer-card" aria-labelledby="offer-heading" aria-label="Итоговое предложение">
+              <header class="offer-card__header">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5 6 6a2 2 0 0 1 1.9-1.3h8.2A2 2 0 0 1 18 6l2 4.5M3.5 10.5h17A1.5 1.5 0 0 1 22 12v6H2v-6a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 18v2h3v-2m8 0v2h3v-2" stroke="currentColor" stroke-width="2"/></svg>
+                <h3 id="offer-heading">Итоговое предложение</h3>
+              </header>
+              <div class="offer-card__body">
+                <div class="offer-card__price">
+                  <span class="offer-card__label">Цена автомобиля для клиента</span>
+                  <div class="offer-card__price-row"><s id="offer-rrp">0 ₽</s><span class="offer-card__arrow" aria-hidden="true">→</span><strong id="offer-client-price">0 ₽</strong></div>
+                </div>
+                <div class="offer-card__margin">
+                  <span class="offer-card__label">Остаток маржи</span>
+                  <strong id="offer-margin">0 ₽</strong>
+                </div>
+                <p class="offer-card__cost-note">Себестоимость выбранных допов: <b id="offer-equipment-cost">0 ₽</b></p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Расчёт кредита. Пока демонстрационная разметка: автоматическая подстановка и банковские расчёты появятся с JS. -->
+        <section class="panel credit-panel" aria-labelledby="credit-heading" hidden>
+          <div class="panel-heading credit-panel__heading">
+            <span class="panel-heading__icon credit-panel__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><ellipse cx="8" cy="6" rx="5.5" ry="2.5"/><path d="M2.5 6v4c0 1.4 2.5 2.5 5.5 2.5S13.5 11.4 13.5 10V6M2.5 10v4c0 1.4 2.5 2.5 5.5 2.5 1.1 0 2.1-.15 3-.45"/><ellipse cx="16" cy="15.5" rx="5.5" ry="2.5"/><path d="M10.5 15.5v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4M10.5 19.5v-4"/></svg>
+            </span>
+            <div><h2 id="credit-heading">Расчёт кредита</h2><p class="panel-heading__subtitle">Подбор кредитного предложения для клиента</p></div>
+          </div>
+          <div class="credit-layout">
+            <section class="credit-setup" aria-label="Автомобиль и параметры кредита">
+              <div class="credit-auto">
+                <div class="credit-auto__visual" aria-label="Автомобиль не выбран">
+                  <span class="credit-auto__placeholder">Выберите автомобиль</span>
+                  <img class="credit-auto__image" alt="" loading="eager" hidden>
+                </div>
+                <div class="credit-auto__details">
+                  <strong class="credit-auto__model">Выберите автомобиль</strong>
+                  <span class="credit-auto__color">Цвет: не выбран <i aria-hidden="true"></i></span>
+                  <span class="credit-auto__price-label">Цена автомобиля со скидкой</span>
+                  <strong class="credit-auto__price">—</strong>
+                </div>
+              </div>
+              <div class="credit-controls">
+                <fieldset class="credit-down">
+                  <legend>Первоначальный взнос <small>от 10% до 80%</small></legend>
+                  <div class="credit-down__inputs">
+                    <label class="credit-down__percent"><span class="visually-hidden">Первоначальный взнос, процентов</span><input id="credit-down-percent" type="text" inputmode="decimal" value="10" autocomplete="off"><span>%</span></label>
+                    <label class="credit-down__rubles"><span class="visually-hidden">Первоначальный взнос, рублей</span><input id="credit-down-rubles" type="text" inputmode="numeric" value="" autocomplete="off"><span>₽</span></label>
+                  </div>
+                  <label class="credit-down__range"><span class="visually-hidden">Ползунок первоначального взноса от 10 до 80 процентов</span><input type="range" min="10" max="80" step="1" value="10"></label>
+                  <div class="credit-down__limits"><span>10%</span><span>80%</span></div>
+                  <p class="credit-down__hint" id="credit-down-hint" role="status" aria-live="polite"></p>
+                </fieldset>
+                <label class="credit-term" for="credit-term"><span>Срок кредита</span><span class="select-wrap"><select id="credit-term" class="field__control" name="creditTerm"><option>12 мес</option><option>24 мес</option><option>36 мес</option><option>48 мес</option><option>60 мес</option><option>72 мес</option><option selected>84 мес</option></select></span></label>
+                <div class="credit-insurance">
+                  <label class="credit-insurance__toggle" for="credit-kasko"><span>КАСКО в тело кредита</span><input id="credit-kasko" type="checkbox" role="switch"><span class="credit-insurance__track" aria-hidden="true"></span></label>
+                  <label class="credit-insurance__amount"><span class="visually-hidden">Стоимость КАСКО, рублей</span><input id="credit-kasko-amount" type="text" inputmode="numeric" value="140 000" autocomplete="off"><span>₽</span></label>
+                </div>
+              </div>
+            </section>
+            <section class="credit-banks" aria-labelledby="credit-banks-heading">
+              <div class="credit-banks__heading"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 9 10-6 10 6H2Zm2 12h16M5 10v9m5-9v9m5-9v9m5-9v9M2 21h20"/></svg><h3 id="credit-banks-heading">Предложения банков</h3></div>
+              <div class="credit-bank-list" id="credit-bank-list" aria-live="polite">
+                <p class="credit-banks__empty">Выберите автомобиль для расчёта кредита.</p>
+              </div>
+              <p class="credit-banks__disclaimer">Ставки по загруженной таблице HAVAL PRO Credit (Direct). Программы предусматривают оформление КАСКО HAVAL Insurance; включение его стоимости в тело кредита регулируется переключателем выше. Расчёт предварительный, условия и одобрение уточняйте в банке.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- Общие действия со всей сделкой, отдельно от блока кредита. -->
+        <footer class="deal-actions" aria-label="Действия с расчётом сделки">
+          <div class="deal-actions__head">
+            <span class="deal-actions__caption">Действия с расчётом</span>
+          </div>
+          <div class="deal-actions__buttons">
+            <button class="action-button action-button--secondary deal-actions__button" type="button" id="reset-deal-button" title="Сбросить все поля калькулятора, кроме скрипта звонка">
+              <svg class="action-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7"/></svg>
+              <span>Сбросить расчёт</span>
+            </button>
+            <button class="action-button action-button--secondary deal-actions__button" type="button" id="add-variant-button" title="Создать копию текущего варианта расчёта">
+              <svg class="action-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z"/><path d="M4 12.5 12 17l8-4.5M4 17.5 12 22l8-4.5"/></svg>
+              <span>Ещё вариант</span>
+            </button>
+            <button class="action-button action-button--secondary deal-actions__button" type="button" id="make-kp-button" title="Предпросмотр и печать коммерческого предложения">
+              <svg class="action-button__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V2.5h6v2M9 10h6m-6 4h6m-6 4h4"/></svg>
+              <span>Сделать КП</span>
+            </button>
+            <button class="action-button action-button--secondary deal-actions__button" type="button" id="excel-export-button" title="Форма согласования с руководством: Excel или PDF">
+              <svg class="action-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h11v16H9M4 4l9-2v20l-9-2V4Z"/><path d="m6.2 9 4.1 6m0-6-4.1 6M15.5 8h2.5m-2.5 4h2.5m-2.5 4h2.5"/></svg>
+              <span>Excel</span>
+            </button>
+            <button class="action-button action-button--primary deal-actions__button deal-actions__button--save" type="button" id="save-deal-button" title="Сохранить или обновить расчёт по номеру телефона">
+              <svg class="action-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12l2 2v14H5V4Z"/><path d="M8 4v6h8V4M9 20v-6h6v6"/></svg>
+              <span>Сохранить расчёт</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="script-column panel" aria-labelledby="script-heading">
+        <div class="script-top">
+          <div class="panel-heading script-top__heading">
+            <span class="panel-heading__icon script-top__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h4l1 5-2 2a15 15 0 0 0 4 4l2-2 5 1v4a3 3 0 0 1-3 3C10 20 4 14 4 6a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h2 id="script-heading">Скрипт звонка</h2>
+              <p class="panel-heading__subtitle">Вопросы по ходу разговора</p>
+            </div>
+          </div>
+          <div class="script-top__progress" aria-label="Прогресс прохождения скрипта">
+            <span class="script-top__count">0 из 13</span>
+            <span class="script-top__bar" role="progressbar" aria-label="Выполнение скрипта звонка" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><span style="width: 0%"></span></span>
+          </div>
+        </div>
+
+        <div class="script-content">
+          <section class="script-group" aria-labelledby="script-group-1">
+            <div class="script-group__title" id="script-group-1">
+              <span class="script-group__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="m3.5 10 1.8-4.2A2.5 2.5 0 0 1 7.6 4h8.8a2.5 2.5 0 0 1 2.3 1.8l1.8 4.2M3.5 10h17a1.5 1.5 0 0 1 1.5 1.5V18H2v-6.5A1.5 1.5 0 0 1 3.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="14" r="1.3" fill="currentColor"/><circle cx="17.5" cy="14" r="1.3" fill="currentColor"/></svg>
+              </span>
+              <h3>Выявление потребностей</h3>
+            </div>
+            <div class="script-group__list">
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">1.</span><span class="script-row__text">Имя и должность</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">2.</span><span class="script-row__text">Какой автомобиль рассматривает клиент?</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">3.</span><span class="script-row__text">Для кого подбирает автомобиль?</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">4.</span><span class="script-row__text">Где больше эксплуатирует автомобиль?</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">5.</span><span class="script-row__text">Сроки покупки</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+            </div>
+          </section>
+
+          <section class="script-group" aria-labelledby="script-group-2">
+            <div class="script-group__title" id="script-group-2">
+              <span class="script-group__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M10 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm7 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 19a5 5 0 0 1 10 0m1 0c.4-1.8 2-3.2 4-3.2 2.3 0 4.1 1.4 4.6 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Условия сделки</h3>
+            </div>
+            <div class="script-group__list">
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">6.</span><span class="script-row__text">Способ приобретения: кредит / Trade-in</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">7.</span><span class="script-row__text">Предложить оценить автомобиль в салоне и сделать расчёт по кредиту и страховкам</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">8.</span><span class="script-row__text">Проходящие акции</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+            </div>
+          </section>
+
+          <section class="script-group" aria-labelledby="script-group-3">
+            <div class="script-group__title" id="script-group-3">
+              <span class="script-group__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3M17 3v3M5 8h14M6 5h12a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Следующие шаги</h3>
+            </div>
+            <div class="script-group__list">
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">9.</span><span class="script-row__text">Предложить тест-драйв и посмотреть автомобиль вживую</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">10.</span><span class="script-row__text">Адрес салона, график работы и как добраться</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">11.</span><span class="script-row__text">Договориться, когда связаться или когда ждать клиента</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">12.</span><span class="script-row__text">Какие ещё вопросы остались?</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+              <label class="script-row"><input type="checkbox"><span class="script-row__number">13.</span><span class="script-row__text">Кратко подвести итог разговора и отправить SMS-визитку</span><span class="script-row__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4 6 6-6 6"/></svg></span></label>
+            </div>
+          </section>
+        </div>
+
+        <div class="script-bottom">
+          <button class="script-reset" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Снять все отметки</span>
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <!-- История использует те же шрифты, карточки и светлую палитру калькулятора. -->
+  <div class="history-overlay" id="history-overlay" hidden></div>
+  <div class="variant-compare-overlay" id="variant-compare-dialog" role="dialog" aria-modal="true" aria-label="Сравнение вариантов" hidden>
+    <section class="variant-compare-card">
+      <header class="variant-compare-header"><div><h2>Сравнение вариантов</h2><p>Обзор предложений одного клиента · без редактирования</p></div><button type="button" class="variant-compare-close" id="variant-compare-close" aria-label="Закрыть сравнение">×</button></header>
+      <div class="variant-compare-scroll"><table id="variant-compare-table" class="variant-compare-table"></table></div>
+    </section>
+  </div>
+  <aside class="history-panel" id="history-panel" role="dialog" aria-modal="true" aria-label="История расчётов" hidden>
+    <header class="history-panel__header"><div><h2>История расчётов</h2><p>Сохранённые сделки на этом устройстве</p></div><button type="button" class="history-close" id="history-close" aria-label="Закрыть историю">×</button></header>
+    <div class="history-shift-entry"><button type="button" class="history-shift-button" id="history-shift-open"><span aria-hidden="true">◷</span> Завершить смену</button><span>09:00–21:00</span></div>
+    <section class="history-transfer" aria-label="Перенос истории">
+      <div class="history-transfer__head"><strong>Перенос истории</strong><button type="button" class="history-transfer__help" id="history-transfer-help" aria-label="Как перенести историю?" aria-expanded="false">?</button></div>
+      <div id="history-transfer-help-text" class="history-transfer__instruction" hidden>
+        <strong>Как перенести историю на телефон</strong>
+        <p>1. На рабочем ПК нажмите «Экспорт JSON».</p>
+        <p>2. Отправьте скачанный файл себе в Telegram как документ.</p>
+        <p>3. На телефоне откройте «Сделка PRO», нажмите «Импорт JSON» и выберите скачанный файл.</p>
+        <p>4. Проверьте количество клиентов и подтвердите объединение.</p>
+        <p>Для переноса изменений обратно повторите действия в обратном направлении. Открывать и редактировать файл не нужно.</p>
+      </div>
+      <div class="history-transfer__buttons"><button type="button" id="history-json-export" class="history-shift-button">↓ Экспорт JSON</button><button type="button" id="history-json-import" class="history-shift-button history-shift-button--secondary">↑ Импорт JSON</button></div>
+      <p id="history-transfer-size" class="history-transfer__status" aria-live="polite"></p>
+      <p id="history-transfer-status" class="history-transfer__status" aria-live="polite"></p>
+      <button type="button" id="history-json-undo" class="history-transfer__undo" title="Отмена доступна только до обновления страницы и до новых сохранений" hidden>Отменить последний импорт</button>
+      <button type="button" id="history-json-clear" class="history-transfer__clear">Очистить локальную историю</button>
+      <input type="file" id="history-json-file" accept=".json,application/json" hidden>
+    </section>
+    <div class="history-panel__search"><input id="history-search" class="field__control" type="search" placeholder="Поиск по имени, телефону или авто" aria-label="Поиск расчёта"></div>
+    <div class="history-panel__meta"><span id="history-count">0 расчётов</span><span>Новые сверху</span></div>
+    <div id="history-list" class="history-list"></div>
+  </aside>
+  <!-- Сводка смены: только чтение истории, без удаления и изменений расчётов. -->
+  <div class="shift-report-overlay" id="shift-report-dialog" role="dialog" aria-modal="true" aria-labelledby="shift-report-title" hidden>
+    <section class="shift-report-card">
+      <header class="shift-report-header">
+        <div><h2 id="shift-report-title">Завершить смену</h2><p>Расчёты клиентов за выбранную дату · 09:00–21:00</p></div>
+        <button type="button" class="shift-report-close" id="shift-report-close" aria-label="Закрыть отчёт">×</button>
+      </header>
+      <div class="shift-report-settings">
+        <label for="shift-report-date">Дата смены</label>
+        <input type="date" id="shift-report-date" class="field__control" aria-label="Дата смены">
+        <span class="shift-report-count" id="shift-report-count" aria-live="polite"></span>
+      </div>
+      <div class="shift-report-dirty" id="shift-report-dirty" hidden><span>В текущем расчёте есть несохранённые изменения. Они не попадут в отчёт, пока не сохраните.</span><button type="button" id="shift-report-save">Сохранить расчёт</button></div>
+      <label class="shift-report-preview-label" for="shift-report-preview">Текст отчёта</label>
+      <textarea class="shift-report-preview" id="shift-report-preview" readonly spellcheck="false" aria-label="Предпросмотр текстового отчёта"></textarea>
+      <div class="shift-report-pages"><button type="button" id="shift-report-prev" hidden>← Назад</button><span id="shift-report-page" hidden></span><button type="button" id="shift-report-next" hidden>Далее →</button></div>
+      <section class="shift-report-export"><div id="shift-json-summary" class="shift-report-export__summary"></div><button type="button" id="shift-json-export" class="history-shift-button">Скачать JSON всей истории</button></section>
+      <footer class="shift-report-footer">
+        <p id="shift-report-note">Отчёт не удаляет и не изменяет историю.</p>
+        <button type="button" id="shift-report-copy" class="history-shift-button">Копировать отчёт</button>
+      </footer>
+    </section>
+  </div>
+  <div class="history-import-overlay" id="history-import-dialog" role="dialog" aria-modal="true" aria-labelledby="history-import-title" hidden>
+    <section class="history-import-card">
+      <header class="shift-report-header"><div><h2 id="history-import-title">Проверка JSON</h2><p id="history-import-file-name"></p></div><button type="button" id="history-import-close" class="shift-report-close" aria-label="Закрыть">×</button></header>
+      <div id="history-import-preview" class="history-import-preview" aria-live="polite"></div>
+      <div id="history-import-common-label" class="history-import-common" hidden><strong>Разные общие данные клиента (имя / Trade-in). Выберите отдельно для каждого:</strong><div id="history-import-conflicts" class="history-import-conflicts"></div></div>
+      <p class="history-import-warning">Существующая история не удаляется. При независимых изменениях одного варианта сохраняются обе версии.</p>
+      <div class="history-import-actions"><button type="button" id="history-import-backup" class="history-shift-button history-shift-button--secondary">Скачать копию текущей истории</button><button type="button" id="history-import-apply" class="history-shift-button">Объединить историю</button></div>
+    </section>
+  </div>
+  <div class="save-toast" id="save-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ЭТАП 39. Отдельный экран клиентского КП: печатается только лист А4. -->
+  <section class="kp-workspace" id="kp-workspace" role="dialog" aria-modal="true" aria-label="Предпросмотр индивидуального расчёта" hidden>
+    <header class="kp-toolbar">
+      <div class="kp-toolbar__brand"><strong>HAVAL PRO</strong><span>Предпросмотр индивидуального расчёта · А4</span></div>
+      <div class="kp-toolbar__buttons">
+        <button class="kp-button kp-button--secondary" type="button" id="kp-back">Вернуться к расчёту</button>
+        <button class="kp-button kp-button--primary" type="button" id="kp-pdf-download">Скачать PDF</button><button class="kp-button kp-button--secondary" type="button" id="kp-print">Печать</button>
+      </div>
+    </header>
+    <div class="kp-workspace__layout">
+      <aside class="kp-settings" aria-label="Настройки индивидуального расчёта">
+        <h2>Оформление КП</h2>
+        <p>В документ выводятся только данные текущего расчёта.</p>
+        <label class="kp-setting-check" id="kp-credit-setting"><input type="checkbox" id="kp-include-credit" checked><span>Показывать кредитные условия</span></label>
+        <label class="kp-setting-check" id="kp-trade-setting"><input type="checkbox" id="kp-include-trade" checked><span>Показывать Trade-in</span></label>
+        <p class="kp-settings__note">В документе нет закупки автомобиля, маржи, себестоимости допов и внутренних расчётов.</p>
+      </aside>
+      <div class="kp-paper-area">
+        <article class="kp-paper" id="kp-paper" aria-label="Лист коммерческого предложения А4">
+          <header class="kp-paper__header">
+            <div class="kp-paper__brand"><strong>HAVAL <em>PRO</em></strong></div>
+            <div class="kp-paper__heading"><strong>ИНДИВИДУАЛЬНЫЙ РАСЧЁТ</strong><span id="kp-date"></span></div>
+          </header>
+          <div class="kp-hero"><div class="kp-paper__intro"><span>ПЕРСОНАЛЬНЫЙ РАСЧЁТ</span><h1 id="kp-car-title"></h1><p id="kp-car-spec"></p><p class="kp-paper__client" id="kp-client" hidden></p></div><div class="kp-photo"><img id="kp-car-image" alt="Изображение автомобиля HAVAL" loading="eager"><span id="kp-car-image-empty" hidden>Изображение автомобиля не найдено</span></div></div>
+          <section class="kp-pricing" aria-label="Стоимость автомобиля">
+            <div class="kp-pricing__row"><span>Рекомендованная цена</span><s id="kp-rrp"></s></div>
+            <div class="kp-pricing__row"><span>Персональная выгода</span><strong class="kp-benefit" id="kp-benefit"></strong></div>
+            <div class="kp-pricing__total"><span>Стоимость автомобиля</span><strong id="kp-final-price"></strong></div>
+          </section>
+          <div class="kp-terms" id="kp-terms">
+            <section class="kp-term-card" id="kp-trade-block" hidden><h2>ВАШ АВТОМОБИЛЬ В TRADE-IN</h2><strong id="kp-trade-car"></strong><b id="kp-trade-value"></b></section>
+            <section class="kp-term-card" id="kp-credit-block" hidden><h2>УСЛОВИЯ КРЕДИТА</h2><strong id="kp-bank"></strong><div class="kp-term-card__metrics"><span>Первоначальный взнос: <b id="kp-down"></b></span><span>Срок: <b id="kp-term"></b></span><span>Ставка: <b id="kp-rate"></b></span><span>Платёж: <b id="kp-payment"></b></span></div><p id="kp-casco-row" hidden>КАСКО в сумму кредита: <b id="kp-casco"></b></p></section>
+          </div>
+          <section class="kp-equipment" id="kp-equipment-block" hidden><h2>Дополнительное оснащение</h2><ul id="kp-equipment-list"></ul></section>
+          
+          <p class="kp-disclaimer">Расчёт носит предварительный информационный характер. Итоговые условия уточняются при оформлении сделки. Изображение может отличаться от выбранной комплектации и цвета.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭТАП 41. Офлайн-экспорт руководству: оригинальный шаблон XLSX + PDF-таблица. -->
+  <section class="excel-workspace" id="excel-workspace" role="dialog" aria-modal="true" aria-label="Согласование сделки" hidden>
+    <header class="excel-toolbar"><div><strong>Согласование сделки</strong><span>Форма руководства · активный вариант</span></div><div class="excel-toolbar__actions"><button type="button" id="excel-close">Вернуться</button><button type="button" class="excel-action" id="excel-download">Скачать Excel</button><button type="button" class="excel-action excel-action--pdf" id="excel-pdf-download">Скачать PDF</button><button type="button" id="excel-print">Печать</button></div></header>
+    <div class="excel-stage"><aside class="excel-inputs"><h2>Дополнительные данные</h2><p>Необязательные поля для согласования. Значения не меняют основной расчёт.</p>
+      <label>VIN<input id="excel-vin" type="text" maxlength="17" placeholder="VIN (если известен)"></label>
+      <label>Дней на стоянке<input id="excel-days" type="number" min="0" max="10000" placeholder="Например, 24"></label>
+      <label>Аналогичных авто на складе<input id="excel-stock" type="number" min="0" max="10000" placeholder="Например, 3"></label>
+      <label>Год выпуска<input id="excel-year" type="number" min="2000" max="2100" placeholder="Например, 2026"></label>
+      <label>Наличие ПТС<select id="excel-pts"><option value="">Не указано</option><option value="Да">Да</option><option value="Нет">Нет</option></select></label>
+      <label>Ссылка на Макспостер<input id="excel-maxposter" type="text" placeholder="Необязательно"></label>
+      <p class="excel-inputs__note">Основная скидка → скидка ДЦ; лояльный Trade-in → программа импортёра и компенсация. Услуги «Protection+», «Сервисный контракт», «сверхмаржа» не включены.</p>
+      <p id="excel-error" role="alert" hidden></p>
+    </aside><main class="excel-preview-area"><article id="excel-sheet" class="excel-sheet" aria-label="Таблица согласования"></article></main></div>
+  </section>
+  <script src="./js/jszip.min.js" defer></script>
+  <script src="./js/script.js?v=60" defer></script>
+</body>
+</html>
